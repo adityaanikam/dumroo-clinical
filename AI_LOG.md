@@ -12,4 +12,9 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
 
 ## What AI got wrong
 
+- The plan said the "refuse if removing one filter changes the count by 1 to 9" rule let the
+  research question through. AI had not checked every filter. When built, the rule refused the
+  question: switching off "after first drug" gave 70 instead of 66. AI removed that switch, so a
+  lab result with a drug always means a later day.
+
 ## What I changed or rejected
