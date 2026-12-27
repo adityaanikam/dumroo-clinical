@@ -1,0 +1,30 @@
+"""One command: python run.py --data <folder with the four CSV files>"""
+import argparse
+from pathlib import Path
+
+import duckdb
+
+from pipeline.clean import clean
+from pipeline.load import load
+from pipeline.report import write_report
+
+
+def run_pipeline(data, out):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    # Raw data only ever lives in memory.
+    db = duckdb.connect()
+    load(db, data)
+    clean(db)
+    report = write_report(db, out)
+    db.close()
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Clean and de-identify the clinical CSV files.")
+    parser.add_argument("--data", required=True, help="folder holding the four CSV files")
+    parser.add_argument("--out", default="out", help="folder for the results (default: out)")
+    args = parser.parse_args()
+    print(run_pipeline(args.data, args.out))

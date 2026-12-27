@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# outputs, the secret key and any data
+out*/
+*.csv
+*.duckdb
+*.key
+*.zip
+!rules/*.csv
