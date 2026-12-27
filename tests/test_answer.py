@@ -72,13 +72,8 @@ def test_blank_values_are_ignored(tmp_path):
     assert steps == [3, 2, 2, 2, 1, 1]
 
 
-def test_born_on_29_february_the_two_methods_disagree(tmp_path):
-    """The brief does not say when such a person turns 18 in a year with no 29 February.
-
-    DuckDB says 28 February. The pandas script says 1 March. Kept visible on purpose.
-    """
-    rows = patient(1, birth="2000-02-29", starts=["2018-02-28"])
-    data = write(tmp_path / "data", rows)
-    run_pipeline(data, tmp_path / "out")
-    assert answer_sql.funnel(tmp_path / "out" / "clinical.duckdb")[-1] == 1
-    assert answer_pandas.funnel(data)[-1] == 0
+def test_born_on_29_february_turns_18_on_28_february(tmp_path):
+    # 2018 has no 29 February. The chosen rule is that the birthday is then the 28th.
+    on_the_day = patient(1, birth="2000-02-29", starts=["2018-02-28"])
+    day_before = patient(2, birth="2000-02-29", starts=["2018-02-27"])
+    assert both(tmp_path, on_the_day, day_before) == [2, 2, 1, 1, 1, 1]

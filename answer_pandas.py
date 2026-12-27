@@ -29,7 +29,10 @@ def funnel(data):
     on_metformin = patients.join(first.rename("first_date"), how="inner")
     born, start = on_metformin["birth"].dt, on_metformin["first_date"].dt
     before_birthday = (start.month < born.month) | ((start.month == born.month) & (start.day < born.day))
-    age = start.year - born.year - before_birthday.astype(int)
+    # Born on 29 February: in a year without that day, the birthday is 28 February.
+    leap_birthday = ((born.month == 2) & (born.day == 29)
+                     & (start.month == 2) & (start.day == 28) & ~start.is_leap_year)
+    age = start.year - born.year - (before_birthday & ~leap_birthday).astype(int)
     adults = set(on_metformin.index[age >= 18])
 
     conditions = read(data, "conditions", ["PATIENT", "CODE"])

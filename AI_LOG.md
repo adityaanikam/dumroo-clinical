@@ -43,6 +43,9 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
 
 ## What I changed or rejected
 
+- The SQL and pandas age rules differed for someone born on 29 February. I chose 28 February
+  as the birthday in other years, and AI changed the pandas script to follow that rule.
+
 - AI first saved the hash key to a file in the output folder. I had it read the key from an
   environment variable only.
 - AI first dropped encounter and payer IDs. I had it replace all ID numbers with made-up ones.
