@@ -9,25 +9,23 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
   I approved the plan.
 - The check scripts found two traps before any code was written: most globulin rows are
   labelled g/L but hold g/dL values, and counting a same-day HbA1c changes the answer.
-
 - Sun 27 to Mon 28 Dec, build: wrote the pipeline, drug and unit rules, API, demo, tests,
   README and design page, and ran them.
-
 - Mon 28 Dec, ingestion: I told AI to build with the agreed rules. It added the protein fix, a
   "read = kept + removed" check that counts rows separately from DuckDB, and ingestion tests.
-
 - Mon 28 Dec, privacy: moved the key to an environment variable, replaced all ID numbers,
   hid error details, wrote the column table, the leak search and the date shift check.
-
 - Mon 28 Dec, answer: wrote the SQL and pandas versions of the research question and the edge
   case tests. Both gave the same count at every step on the real data. Writing them showed that
-  the two age rules differ for someone born on 29 February.
-
+  the two age rules differ for someone born on 29 February. I chose to keep 28 February as the
+  birthday in other years, and AI changed the pandas script to follow that.
 - Mon 28 Dec, API: tightened the input patterns, added API tests, rewrote the section on
   several queries and called a running server.
 - Mon 28 Dec, bad inputs: wrote `break_it.py` and a second folder generator, and ran both.
 - Mon 28 Dec, review: followed the README from a fresh clone, scanned the git history and
   reviewed the project as a judge.
+- Mon 28 Dec, submission: rewrote the README in simple words, wrote the demo script and the
+  one-page document. AI asked me what I changed or rejected, and listed only what I confirmed.
 
 ## What AI got wrong
 
@@ -48,15 +46,11 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
   exploration on 28 Dec. Fixed in the ingestion step.
 - AI's row numbers were off by one after an empty line in a file. Found by AI's own check while
   building ingestion, and fixed with a test. The real files have no empty lines.
-
 - The first full run of the privacy step failed: repeated SSNs and payer IDs were put in the
   ID map more than once. The tests had passed because every ID in the made-up data was
   unique. Fixed, and the test data now repeats IDs like the real files.
 
 ## What I changed or rejected
-
-- The SQL and pandas age rules differed for someone born on 29 February. I chose 28 February
-  as the birthday in other years, and AI changed the pandas script to follow that rule.
 
 - AI first saved the hash key to a file in the output folder. I had it read the key from an
   environment variable only.
