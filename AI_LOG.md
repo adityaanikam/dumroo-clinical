@@ -21,5 +21,8 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
   research question through. AI had not checked every filter. When built, the rule refused the
   question: switching off "after first drug" gave 70 instead of 66. AI removed that switch, so a
   lab result with a drug always means a later day.
+- AI missed that 12,773 total protein results (2885-2) are labelled g/dL but hold g/L numbers,
+  10 times too high. It had only checked tests that use more than one unit. Found in a second
+  exploration on 28 Dec. The pipeline does not fix it yet.
 
 ## What I changed or rejected
