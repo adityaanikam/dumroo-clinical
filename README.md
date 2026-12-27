@@ -12,6 +12,18 @@ python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 ```
 
+## Set the key
+
+Made-up IDs and date shifts come from a secret key in the `DUMROO_KEY` environment variable
+(32 characters or more). It is never written to a file. This makes a new one for the current
+PowerShell window:
+
+```powershell
+$env:DUMROO_KEY = [guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
+```
+
+Keep the same key to get the same IDs again. A new key gives new IDs.
+
 ## Run
 
 ```powershell
@@ -25,9 +37,15 @@ This writes to `out\`:
 | `clinical.duckdb` | The cleaned, de-identified tables |
 | `report.md` | Rows read, kept and removed per file, and how many each rule affected |
 | `row_log.csv` | One line per affected row: file, line number, action, reason. No values |
-| `secret.key` | Key for the made-up IDs and date shifts. **Never share it** |
 
-Use `--out` for another output folder. Set `DUMROO_KEY` to supply your own key.
+Use `--out` for another output folder. `PRIVACY.md` lists what happens to every column.
+
+To search the outputs for real names, IDs and addresses, and to compare answers with and
+without date shifting:
+
+```powershell
+.venv\Scripts\python check_privacy.py --data C:\path\to\coherent-clinical-data-csv
+```
 
 ## Ask questions
 
@@ -71,6 +89,7 @@ no download.
 | `rules/units.csv` | Unit conversions and possible ranges |
 | `api/queries.py` | Builds the count query and decides when to refuse |
 | `api/app.py` | FastAPI endpoint and input checks |
+| `check_privacy.py` | Searches the outputs for identifiers, checks the date shift |
 | `demo.py` | The research question and some attacks |
 | `tests/` | Invented data and the bad input tests |
 

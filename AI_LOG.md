@@ -16,6 +16,9 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
 - Mon 28 Dec, ingestion: I told AI to build with the agreed rules. It added the protein fix, a
   "read = kept + removed" check that counts rows separately from DuckDB, and ingestion tests.
 
+- Mon 28 Dec, privacy: moved the key to an environment variable, replaced all ID numbers,
+  hid error details, wrote the column table, the leak search and the date shift check.
+
 ## What AI got wrong
 
 - The first run crashed: the report looked for a table called `patients_work`, but AI had named
@@ -30,4 +33,12 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
 - AI's row numbers were off by one after an empty line in a file. Found by AI's own check while
   building ingestion, and fixed with a test. The real files have no empty lines.
 
+- The first full run of the privacy step failed: repeated SSNs and payer IDs were put in the
+  ID map more than once. The tests had passed because every ID in the made-up data was
+  unique. Fixed, and the test data now repeats IDs like the real files.
+
 ## What I changed or rejected
+
+- AI first saved the hash key to a file in the output folder. I had it read the key from an
+  environment variable only.
+- AI first dropped encounter and payer IDs. I had it replace all ID numbers with made-up ones.

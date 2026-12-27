@@ -13,8 +13,9 @@ Raw data is never written to disk.
   the standard range is relabelled, not divided. Total protein is the reverse: rows labelled
   g/dL hold g/L numbers and are divided by 10. Other tests keep their most common unit.
 - **Row check:** for every file, rows read = rows kept + rows removed, or nothing is saved.
-- **Privacy:** patient IDs become a keyed hash. Names, addresses, ID numbers, birth dates,
-  places and encounter IDs are not copied. Images and long notes are dropped. A text result
+- **Privacy:** every ID number becomes a keyed hash (HMAC) with a key from the environment.
+  Names, addresses, birth dates, places and money amounts are not copied (`PRIVACY.md`).
+  Errors show only their type, so a raw row is never printed. Images and long notes are dropped. A text result
   shared by fewer than 10 patients is dropped, since it may describe one person.
 - **Date shifting:** one shift per patient. Age is saved on each event, worked out before
   shifting and capped at 90, so the age 18 rule cannot change.
@@ -37,7 +38,7 @@ by moving `min_age` or changing a code. To close this I would:
 
 - Data is pseudonymised, not anonymous. Rare diagnoses could still identify someone who has
   the database file. Treat it as sensitive.
-- Whoever has `secret.key` and the raw data can link IDs back.
+- Whoever has the key and the raw data can link IDs back.
 - A difference of 0 is allowed, so "everyone in this group also has X" can be learned.
 - With a drug, a lab test can only be asked for after its first start.
 - Drugs not in `drug_names.csv` are matched by ingredient name or keep their full name.
