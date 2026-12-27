@@ -34,21 +34,21 @@ def blank(column):
 
 def clean_patients(db):
     db.execute(f"""
-        create table patient_work as
+        create table patients_work as
         select line, Id as id, {day('BIRTHDATE')} as birth_date, {day('DEATHDATE')} as death_date,
                DEATHDATE as death_raw, GENDER as gender, RACE as race, ETHNICITY as ethnicity
         from raw_patients
     """)
-    remove(db, "patients", "patient_work", "no patient ID", blank("id"))
-    remove(db, "patients", "patient_work", "same patient ID used twice",
-           "line not in (select min(line) from patient_work group by id)")
-    remove(db, "patients", "patient_work", "birth date missing or impossible",
+    remove(db, "patients", "patients_work", "no patient ID", blank("id"))
+    remove(db, "patients", "patients_work", "same patient ID used twice",
+           "line not in (select min(line) from patients_work group by id)")
+    remove(db, "patients", "patients_work", "birth date missing or impossible",
            "birth_date is null or birth_date > current_date or birth_date < date '1900-01-01'")
 
     bad_death = (f"not {blank('death_raw')} and (death_date is null "
                  "or death_date < birth_date or death_date > current_date)")
-    log(db, "patients", "patient_work", "changed", "impossible death date blanked", bad_death)
-    db.execute(f"update patient_work set death_date = null where {bad_death}")
+    log(db, "patients", "patients_work", "changed", "impossible death date blanked", bad_death)
+    db.execute(f"update patients_work set death_date = null where {bad_death}")
 
 
 def check_event(db, file, table, required):
@@ -56,11 +56,11 @@ def check_event(db, file, table, required):
     for column, reason in required:
         remove(db, file, table, reason, blank(column))
     remove(db, file, table, "unknown patient",
-           f"not exists (select 1 from patient_work p where p.id = {table}.patient)")
+           f"not exists (select 1 from patients_work p where p.id = {table}.patient)")
     remove(db, file, table, "date is not a real date", "start_date is null")
     remove(db, file, table, "date is in the future", "start_date > current_date")
     remove(db, file, table, "date is before birth",
-           f"start_date < (select birth_date from patient_work p where p.id = {table}.patient)")
+           f"start_date < (select birth_date from patients_work p where p.id = {table}.patient)")
 
 
 def remove_repeats(db, file, table, columns):
@@ -70,7 +70,7 @@ def remove_repeats(db, file, table, columns):
 
 def flag_after_death(db, file, table):
     log(db, file, table, "flagged", "dated after death (kept)",
-        f"start_date > (select death_date from patient_work p where p.id = {table}.patient)")
+        f"start_date > (select death_date from patients_work p where p.id = {table}.patient)")
 
 
 def clean_periods(db, file):
