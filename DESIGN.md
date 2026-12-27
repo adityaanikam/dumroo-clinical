@@ -25,14 +25,21 @@ Raw data is never written to disk.
 
 ## Several queries that reveal one person
 
-The filter check does not catch everything. On the real data, HbA1c `> 5.7` gives 66 and
-`>= 5.7` gives 68, both allowed, so 2 patients are exposed by subtraction. The same is possible
-by moving `min_age` or changing a code. To close this I would:
+Each answer can be safe on its own while the difference between two is not. A made-up example:
+HbA1c `> 6.0` with a diagnosis gives 40, and `> 6.1` gives 39. Both are allowed, but one person
+is between 6.0 and 6.1. Add a drug to both queries: if the difference is still 1, that person
+takes the drug. Each repeat of this reveals another fact about the same person.
 
-1. Require a login and log every query and the set of patients it matched.
-2. Refuse a query whose patient set differs from an earlier one by 1 to 9 patients.
-3. Allow only fixed thresholds and age bands, and limit queries per user.
-4. If exact numbers are not required, round counts or add noise (differential privacy).
+Today we block counts under 10, under 10 others, and a difference of 1 to 9 from the same query
+with one filter removed. We do **not** block changed thresholds, ages or codes: on the real data
+`> 5.7` gives 66 and `>= 5.7` gives 68, which exposes 2 patients. To prevent it:
+
+1. Require a login, and log each user's queries with the set of patients each matched.
+2. Refuse a new query whose set differs from any earlier one by 1 to 9 patients, however the
+   query is written. Share the log between users who work together.
+3. Allow only fixed lab thresholds and age bands, so near-identical queries cannot be made.
+4. Limit queries per user, and review unusual patterns.
+5. If exact numbers are not required, add noise (differential privacy) with a total budget.
 
 ## Limits
 

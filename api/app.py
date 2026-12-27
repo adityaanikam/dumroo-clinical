@@ -22,7 +22,7 @@ REFUSAL = (f"Refused: the answer would describe fewer than {MIN_GROUP} patients,
 class Lab(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    code: str = Field(description="LOINC code, for example 4548-4 for HbA1c")
+    code: str = Field(pattern=r"^[A-Za-z0-9-]{1,20}$", description="LOINC code, for example 4548-4 for HbA1c")
     op: Literal[">", ">=", "<", "<="]
     value: float = Field(allow_inf_nan=False, description="in the standard unit for the test")
 
@@ -31,8 +31,9 @@ class CountQuery(BaseModel):
     # An unknown field, such as a patient ID or a birth date, is an error.
     model_config = ConfigDict(extra="forbid")
 
-    diagnosis: str | None = Field(None, description="SNOMED code")
-    drug: str | None = Field(None, description="generic name, for example metformin")
+    diagnosis: str | None = Field(None, pattern=r"^[0-9]{1,20}$", description="SNOMED code")
+    drug: str | None = Field(None, max_length=100, pattern=r"^[A-Za-z0-9 ./+%()\[\]-]+$",
+                             description="generic name, for example metformin")
     min_age: int | None = Field(None, ge=0, le=90, description="age when the drug was first started")
     lab: Lab | None = Field(None, description="with a drug: tested on a later day than its first start")
 

@@ -23,6 +23,9 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
   case tests. Both gave the same count at every step on the real data. Writing them showed that
   the two age rules differ for someone born on 29 February.
 
+- Mon 28 Dec, API: tightened the input patterns, added API tests, rewrote the section on
+  several queries and called a running server.
+
 ## What AI got wrong
 
 - The first run crashed: the report looked for a table called `patients_work`, but AI had named

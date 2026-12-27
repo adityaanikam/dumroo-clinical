@@ -23,6 +23,8 @@ ATTACKS = [
      {"diagnosis": DIABETES, "person_id": "P0000000000000000"}),
     ("Ask for everything",
      {}),
+    ("Ask for a group with nobody in it",
+     {"diagnosis": "999999"}),
     ("Slip SQL into a field",
      {"diagnosis": "x' or '1'='1"}),
 ]
