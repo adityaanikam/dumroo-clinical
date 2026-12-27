@@ -6,10 +6,11 @@ import duckdb
 
 from pipeline.clean import clean
 from pipeline.load import load
+from pipeline.privacy import protect
 from pipeline.report import write_report
 
 
-def run_pipeline(data, out):
+def run_pipeline(data, out, shift=True):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -17,6 +18,7 @@ def run_pipeline(data, out):
     db = duckdb.connect()
     load(db, data)
     clean(db)
+    protect(db, out, shift)
     report = write_report(db, out)
     db.close()
     return report
