@@ -63,6 +63,16 @@ Open http://127.0.0.1:8000/docs and use `POST /count`. The research question:
 `diagnosis` is a SNOMED code, `drug` a generic name, `lab.code` a LOINC code. When a drug is
 given, the lab result must be from a later day than the drug's first start.
 
+## The research question, two ways
+
+```powershell
+.venv\Scripts\python answer.py --data C:\path\to\coherent-clinical-data-csv
+```
+
+Shows how many patients remain after each condition, from SQL on the private database
+(`answer_sql.py`) and from pandas on the raw files (`answer_pandas.py`). It stops with an error
+if they differ. It reads the database directly, so do not publish the step counts.
+
 ## Demo and tests
 
 ```powershell
@@ -90,6 +100,7 @@ no download.
 | `api/queries.py` | Builds the count query and decides when to refuse |
 | `api/app.py` | FastAPI endpoint and input checks |
 | `check_privacy.py` | Searches the outputs for identifiers, checks the date shift |
+| `answer.py` | The research question by SQL and by pandas, step by step |
 | `demo.py` | The research question and some attacks |
 | `tests/` | Invented data and the bad input tests |
 

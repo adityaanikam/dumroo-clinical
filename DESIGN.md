@@ -41,6 +41,8 @@ by moving `min_age` or changing a code. To close this I would:
 - Whoever has the key and the raw data can link IDs back.
 - A difference of 0 is allowed, so "everyone in this group also has X" can be learned.
 - With a drug, a lab test can only be asked for after its first start.
+- Someone born on 29 February turns 18 on 28 February in the database, but on 1 March in the
+  pandas check. The brief does not say which. No such patient is in the given data.
 - Drugs not in `drug_names.csv` are matched by ingredient name or keep their full name.
 - Ranges are set only for the tests in `units.csv`.
 - Prescriptions and results dated after death are flagged and kept.

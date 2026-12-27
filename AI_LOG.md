@@ -19,6 +19,10 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
 - Mon 28 Dec, privacy: moved the key to an environment variable, replaced all ID numbers,
   hid error details, wrote the column table, the leak search and the date shift check.
 
+- Mon 28 Dec, answer: wrote the SQL and pandas versions of the research question and the edge
+  case tests. Both gave the same count at every step on the real data. Writing them showed that
+  the two age rules differ for someone born on 29 February.
+
 ## What AI got wrong
 
 - The first run crashed: the report looked for a table called `patients_work`, but AI had named
