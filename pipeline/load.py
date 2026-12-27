@@ -42,6 +42,8 @@ def load(db, folder):
         if not path.is_file():
             raise SystemExit(f"Missing file: {path}")
         totals[name], empty_lines = count_rows(path)
+        if totals[name] < 1:
+            raise SystemExit(f"{name}.csv is empty: it has no data rows.")
 
         # Lines that cannot be parsed go into reject tables instead of stopping the run.
         db.execute(f"""

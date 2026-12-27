@@ -73,6 +73,24 @@ Shows how many patients remain after each condition, from SQL on the private dat
 (`answer_sql.py`) and from pandas on the raw files (`answer_pandas.py`). It stops with an error
 if they differ. It reads the database directly, so do not publish the step counts.
 
+## Bad input, and a second folder
+
+One command, made-up data only. Each case shows what went in, what happened and the reason:
+
+```powershell
+.venv\Scripts\python break_it.py
+```
+
+A second folder with the real column layout, different patients and unlisted drug codes:
+
+```powershell
+.venv\Scripts\python -m tests.make_second_folder data\second
+```
+
+```powershell
+.venv\Scripts\python run.py --data data\second --out out_second
+```
+
 ## Demo and tests
 
 ```powershell
@@ -101,6 +119,7 @@ no download.
 | `api/app.py` | FastAPI endpoint and input checks |
 | `check_privacy.py` | Searches the outputs for identifiers, checks the date shift |
 | `answer.py` | The research question by SQL and by pandas, step by step |
+| `break_it.py` | Bad input cases, including the ones that get through |
 | `demo.py` | The research question and some attacks |
 | `tests/` | Invented data and the bad input tests |
 

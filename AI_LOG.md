@@ -25,9 +25,13 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
 
 - Mon 28 Dec, API: tightened the input patterns, added API tests, rewrote the section on
   several queries and called a running server.
+- Mon 28 Dec, bad inputs: wrote `break_it.py` and a second folder generator, and ran both.
 
 ## What AI got wrong
 
+- A file with a header and no rows ran as a success and saved an empty dataset, and a failed
+  run left the previous database in place. AI found both while writing the bad input cases and
+  fixed them.
 - The first run crashed: the report looked for a table called `patients_work`, but AI had named
   it `patient_work` in the cleaning step. AI renamed it.
 - The plan said the "refuse if removing one filter changes the count by 1 to 9" rule let the

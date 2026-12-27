@@ -15,6 +15,9 @@ def run_pipeline(data, out, shift=True):
     secret_key()  # fail straight away if it is not set
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    # Remove earlier results, so a failed run cannot be mistaken for a successful one.
+    for name in ["clinical.duckdb", "report.md", "row_log.csv"]:
+        (out / name).unlink(missing_ok=True)
 
     # Raw data only ever lives in memory: no temporary files on disk.
     db = duckdb.connect(config={"temp_directory": ""})

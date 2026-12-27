@@ -104,3 +104,19 @@ def test_row_numbers_stay_right_after_an_empty_line(tmp_path):
     run_pipeline(data, out)
     log = (out / "row_log.csv").read_text(encoding="utf-8")
     assert f"observations,{len(lines) - 1},removed,repeated row" in log
+
+
+@pytest.mark.parametrize("text", ["", "START,STOP,PATIENT,CODE,DESCRIPTION\n"])
+def test_an_empty_file_stops_the_run(tmp_path, text):
+    data = write(tmp_path / "data", make_rows())
+    (data / "conditions.csv").write_text(text, encoding="utf-8")
+    with pytest.raises(SystemExit, match="conditions.csv is empty"):
+        run_pipeline(data, tmp_path / "out")
+
+
+def test_a_failed_run_leaves_no_old_results(tmp_path):
+    out, _ = run(tmp_path, make_rows())
+    (tmp_path / "data" / "conditions.csv").unlink()
+    with pytest.raises(SystemExit, match="Missing file"):
+        run_pipeline(tmp_path / "data", out)
+    assert not list(out.iterdir())

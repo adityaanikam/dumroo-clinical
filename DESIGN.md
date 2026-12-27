@@ -47,6 +47,10 @@ with one filter removed. We do **not** block changed thresholds, ages or codes: 
   the database file. Treat it as sensitive.
 - Whoever has the key and the raw data can link IDs back.
 - A difference of 0 is allowed, so "everyone in this group also has X" can be learned.
+- **Gets through** (`break_it.py`): a wrong unit label whose number still looks possible
+  (6.0 % labelled mmol/mol is saved as 2.7 %); a wrong unit for a test with no range (pounds as
+  kg); results dated after death (flagged only).
+- A combination drug with a code we do not list keeps only the ingredients we know.
 - With a drug, a lab test can only be asked for after its first start.
 - Someone born on 29 February counts as 18 from 28 February in a year without that day. The
   brief does not say; this was our choice. No such patient is in the given data.
