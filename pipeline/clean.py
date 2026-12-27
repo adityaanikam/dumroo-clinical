@@ -137,6 +137,10 @@ def clean_observations(db):
                                   ("start_raw", "no date"), ("raw_value", "no value")])
     remove_repeats(db, file, table, "patient, start_raw, code, raw_value, unit")
 
+    # Some rows hold the word "null" where the unit should be empty.
+    log(db, file, table, "changed", "the word null as a unit, blanked", "lower(unit) = 'null'")
+    db.execute(f"update {table} set unit = '' where lower(unit) = 'null'")
+
     # Text results: drop images and notes, then anything rare enough to point at one person.
     remove(db, file, table, "image or long free text",
            f"type <> 'numeric' and length(raw_value) > {MAX_TEXT_LENGTH}")
@@ -175,6 +179,17 @@ def convert_units(db):
     db.execute(f"""update {table} set unit = r.canonical_unit from unit_rules r
                    where r.code = {table}.code and r.unit = {table}.unit and r.label_may_be_wrong
                    and {table}.value_num between r.low and r.high""")
+
+    # The reverse case: the label says the standard unit but the number is far too big.
+    too_big = f"""type = 'numeric' and exists (select 1 from unit_rules r
+        where r.code = {table}.code and r.unit = {table}.unit and {table}.value_num > r.high
+        and {table}.value_num * r.mislabel_factor between r.low and r.high)"""
+    log(db, file, table, "changed", "unit label was wrong, number converted", too_big)
+    db.execute(f"""update {table} set value_num = value_num * r.mislabel_factor, unit = r.canonical_unit
+                   from unit_rules r
+                   where {table}.type = 'numeric' and r.code = {table}.code and r.unit = {table}.unit
+                   and {table}.value_num > r.high
+                   and {table}.value_num * r.mislabel_factor between r.low and r.high""")
 
     needs_change = f"""type = 'numeric' and exists (select 1 from unit_rules r
         where r.code = {table}.code and r.unit = {table}.unit and r.unit <> r.canonical_unit)"""

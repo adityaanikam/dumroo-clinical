@@ -1,16 +1,24 @@
 """Writes what happened to the rows: a summary and a line-by-line log."""
 
 
-def write_report(db, out):
-    lines = ["# Pipeline report", "", "## Rows", "", "| File | Read | Removed | Kept |", "|---|---|---|---|"]
-    for name in ["patients", "conditions", "medications", "observations"]:
+def check_counts(db, totals):
+    """Every row read must be either kept or in the log as removed, in every file."""
+    table = []
+    for name, read in totals.items():
         removed = db.execute("select count(*) from row_log where file = ? and action = 'removed'",
                              [name]).fetchone()[0]
         kept = db.execute(f"select count(*) from {name}_work").fetchone()[0]
-        unreadable = db.execute("""select count(*) from row_log where file = ?
-                                   and reason = 'line could not be read as CSV'""", [name]).fetchone()[0]
-        read = db.execute(f"select count(*) from raw_{name}").fetchone()[0] + unreadable
-        lines.append(f"| {name} | {read} | {removed} | {kept} |")
+        if read != kept + removed:
+            raise SystemExit(f"{name}: read {read} rows but kept {kept} and removed {removed}. "
+                             "Nothing was saved.")
+        table.append(f"| {name} | {read} | {kept} | {removed} | yes |")
+    return table
+
+
+def write_report(db, out, counts):
+    lines = ["# Pipeline report", "", "## Rows", "",
+             "| File | Read | Kept | Removed | Read = kept + removed |", "|---|---|---|---|---|"]
+    lines += counts
 
     lines += ["", "## What each rule did", "", "| File | Action | Reason | Rows |", "|---|---|---|---|"]
     for row in db.execute("""select file, action, reason, count(*) from row_log

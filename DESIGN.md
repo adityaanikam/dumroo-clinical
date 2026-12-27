@@ -10,7 +10,9 @@ Raw data is never written to disk.
 - **Every change is logged** by file, line number and reason, never by value.
 - **Dates** are the calendar date as written. No time zone conversion.
 - **Units:** most globulin rows say g/L but the numbers are g/dL, so a value that already fits
-  the standard range is relabelled, not divided. Other tests keep their most common unit.
+  the standard range is relabelled, not divided. Total protein is the reverse: rows labelled
+  g/dL hold g/L numbers and are divided by 10. Other tests keep their most common unit.
+- **Row check:** for every file, rows read = rows kept + rows removed, or nothing is saved.
 - **Privacy:** patient IDs become a keyed hash. Names, addresses, ID numbers, birth dates,
   places and encounter IDs are not copied. Images and long notes are dropped. A text result
   shared by fewer than 10 patients is dropped, since it may describe one person.

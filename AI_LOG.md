@@ -13,6 +13,9 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
 - Sun 27 to Mon 28 Dec, build: wrote the pipeline, drug and unit rules, API, demo, tests,
   README and design page, and ran them.
 
+- Mon 28 Dec, ingestion: I told AI to build with the agreed rules. It added the protein fix, a
+  "read = kept + removed" check that counts rows separately from DuckDB, and ingestion tests.
+
 ## What AI got wrong
 
 - The first run crashed: the report looked for a table called `patients_work`, but AI had named
@@ -23,6 +26,8 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
   lab result with a drug always means a later day.
 - AI missed that 12,773 total protein results (2885-2) are labelled g/dL but hold g/L numbers,
   10 times too high. It had only checked tests that use more than one unit. Found in a second
-  exploration on 28 Dec. The pipeline does not fix it yet.
+  exploration on 28 Dec. Fixed in the ingestion step.
+- AI's row numbers were off by one after an empty line in a file. Found by AI's own check while
+  building ingestion, and fixed with a test. The real files have no empty lines.
 
 ## What I changed or rejected

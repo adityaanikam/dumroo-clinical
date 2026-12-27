@@ -23,7 +23,7 @@ This writes to `out\`:
 | File | What it is |
 |---|---|
 | `clinical.duckdb` | The cleaned, de-identified tables |
-| `report.md` | How many rows each rule removed, changed or flagged |
+| `report.md` | Rows read, kept and removed per file, and how many each rule affected |
 | `row_log.csv` | One line per affected row: file, line number, action, reason. No values |
 | `secret.key` | Key for the made-up IDs and date shifts. **Never share it** |
 
