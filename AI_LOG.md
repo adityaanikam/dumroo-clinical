@@ -10,8 +10,13 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
 - The check scripts found two traps before any code was written: most globulin rows are
   labelled g/L but hold g/dL values, and counting a same-day HbA1c changes the answer.
 
+- Sun 27 to Mon 28 Dec, build: wrote the pipeline, drug and unit rules, API, demo, tests,
+  README and design page, and ran them.
+
 ## What AI got wrong
 
+- The first run crashed: the report looked for a table called `patients_work`, but AI had named
+  it `patient_work` in the cleaning step. AI renamed it.
 - The plan said the "refuse if removing one filter changes the count by 1 to 9" rule let the
   research question through. AI had not checked every filter. When built, the rule refused the
   question: switching off "after first drug" gave 70 instead of 66. AI removed that switch, so a

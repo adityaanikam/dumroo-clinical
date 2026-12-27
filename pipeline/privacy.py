@@ -57,7 +57,8 @@ def scrub_free_text(db):
     def unsafe(text):
         return bool(words(text) & single_words) or any(address in text.lower() for address in addresses)
 
-    fields = [("conditions", "description"), ("medications", "description"),
+    fields = [("conditions", "code"), ("medications", "code"), ("observations", "code"),
+              ("conditions", "description"), ("medications", "description"),
               ("medications", "generic_name"), ("observations", "description"),
               ("observations", "value_text"), ("observations", "unit"),
               ("patients", "gender"), ("patients", "race"), ("patients", "ethnicity")]
