@@ -3,6 +3,7 @@
 The log holds the file, line number and reason only, never the value itself,
 so it cannot leak anything about a patient.
 """
+import re
 from pathlib import Path
 
 RULES = Path(__file__).resolve().parent.parent / "rules"
@@ -100,6 +101,25 @@ def clean_periods(db, file):
     flag_after_death(db, file, table)
 
 
+# Words in a drug name that describe the dose, not the drug.
+DOSE_WORDS = {"actuat", "pack", "unit"}
+
+
+def name_unlisted_drug(description, ingredients):
+    """Generic name for a drug code that is not in drug_names.csv."""
+    text = (description or "").lower().strip()
+    names = []
+    for part in text.split(" / "):
+        known = [i for i in ingredients if re.search(rf"\b{re.escape(i)}\b", part)]
+        if known:
+            names += known
+        elif " / " in text:
+            # A combination: keep the new ingredient too, the first real word of its part.
+            words = [w for w in re.findall(r"[a-z]{4,}", part) if w not in DOSE_WORDS]
+            names += words[:1]
+    return " / ".join(sorted(set(names))) or text or "unknown"
+
+
 def add_drug_names(db):
     """Maps each RxNorm code to its ingredients. Unlisted codes are matched by name."""
     db.execute("create table drug_names as select * from read_csv(?, header=true, all_varchar=true)",
@@ -114,13 +134,13 @@ def add_drug_names(db):
 
     log(db, "medications", "medications_work", "flagged", "drug code not in drug_names.csv",
         "generic_name is null")
-    db.execute("""
-        update medications_work set generic_name = coalesce(
-            (select string_agg(ingredient, ' / ' order by ingredient) from ingredients
-             where regexp_matches(lower(medications_work.description), '\\b' || ingredient || '\\b')),
-            lower(trim(description)), 'unknown')
-        where generic_name is null
-    """)
+    ingredients = [row[0] for row in db.execute("select ingredient from ingredients").fetchall()]
+    unlisted = db.execute("""select distinct description from medications_work
+                             where generic_name is null""").fetchall()
+    for (description,) in unlisted:
+        db.execute("""update medications_work set generic_name = ?
+                      where generic_name is null and description is not distinct from ?""",
+                   [name_unlisted_drug(description, ingredients), description])
 
 
 def clean_observations(db):

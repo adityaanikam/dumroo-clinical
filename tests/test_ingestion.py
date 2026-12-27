@@ -120,3 +120,11 @@ def test_a_failed_run_leaves_no_old_results(tmp_path):
     with pytest.raises(SystemExit, match="Missing file"):
         run_pipeline(tmp_path / "data", out)
     assert not list(out.iterdir())
+
+
+def test_unlisted_combination_drug_keeps_every_ingredient(tmp_path):
+    rows = make_rows()
+    for row in rows["medications"]:
+        row[3], row[4] = "000000", "sitagliptin 50 MG / metformin hydrochloride 500 MG Oral Tablet"
+    out, _ = run(tmp_path, rows)
+    assert query(out, "select distinct generic_name from medications") == [("metformin / sitagliptin",)]

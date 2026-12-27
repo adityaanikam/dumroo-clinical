@@ -5,12 +5,29 @@ de-identified DuckDB database, and answers "how many patients" questions about i
 
 ## Setup
 
-Needs Python 3.13. In PowerShell, from this folder:
+Needs Python 3.13 and Git. In PowerShell:
 
 ```powershell
-python -m venv .venv
+git clone https://github.com/adityaanikam/dumroo-clinical
+```
+
+```powershell
+cd dumroo-clinical
+```
+
+```powershell
+py -3.13 -m venv .venv
+```
+
+```powershell
 .venv\Scripts\pip install -r requirements.txt
 ```
+
+If `py` is not found, use `python` instead. On macOS or Linux use `python3`, and
+`.venv/bin/` in place of `.venv\Scripts\`.
+
+Get the data from the download link in the problem statement and unzip it anywhere outside
+git (a `data\` folder here is ignored).
 
 ## Set the key
 
@@ -38,7 +55,8 @@ This writes to `out\`:
 | `report.md` | Rows read, kept and removed per file, and how many each rule affected |
 | `row_log.csv` | One line per affected row: file, line number, action, reason. No values |
 
-Use `--out` for another output folder. `PRIVACY.md` lists what happens to every column.
+Use `--out` for another output folder. `RULES.md` lists every cleaning rule and `PRIVACY.md`
+what happens to every column.
 
 To search the outputs for real names, IDs and addresses, and to compare answers with and
 without date shifting:

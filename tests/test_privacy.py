@@ -4,7 +4,7 @@ import pytest
 
 import run
 from check_privacy import check_shift, leaks_in, real_values, search_outputs
-from tests.make_data import HEADERS, make_rows, write
+from tests.make_data import make_rows, write
 
 EXTRA = {"conditions": "ENCOUNTER", "medications": "ENCOUNTER", "observations": "ENCOUNTER"}
 

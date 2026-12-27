@@ -24,9 +24,7 @@ def build_sql(query):
         wheres.append("p.person_id in (select person_id from first_drug)")
         if query.get("min_age") is not None:
             wheres.append("p.person_id in (select person_id from first_drug where age >= ?)")
-
-    if query.get("min_age") is not None:
-        params.append(query["min_age"])
+            params.append(query["min_age"])
 
     if query.get("diagnosis"):
         wheres.append("p.person_id in (select person_id from conditions where code = ?)")

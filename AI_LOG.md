@@ -26,9 +26,14 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
 - Mon 28 Dec, API: tightened the input patterns, added API tests, rewrote the section on
   several queries and called a running server.
 - Mon 28 Dec, bad inputs: wrote `break_it.py` and a second folder generator, and ran both.
+- Mon 28 Dec, review: followed the README from a fresh clone, scanned the git history and
+  reviewed the project as a judge.
 
 ## What AI got wrong
 
+- Found in the review: the README's first setup command failed on this Windows machine, a
+  combination drug with an unlisted code lost an ingredient, and the one-page document was too
+  long with an out of date AI log. All fixed.
 - A file with a header and no rows ran as a success and saved an empty dataset, and a failed
   run left the previous database in place. AI found both while writing the bad input cases and
   fixed them.

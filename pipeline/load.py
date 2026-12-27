@@ -46,7 +46,7 @@ def load(db, folder):
             raise SystemExit(f"{name}.csv is empty: it has no data rows.")
 
         # Lines that cannot be parsed go into reject tables instead of stopping the run.
-        db.execute(f"""
+        db.execute("""
             create or replace temp table parsed as
             select * from read_csv(?, header=true, all_varchar=true, delim=',', quote='"',
                                    escape='"', strict_mode=true, store_rejects=true,
