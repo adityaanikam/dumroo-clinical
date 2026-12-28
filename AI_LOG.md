@@ -28,9 +28,13 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
   one-page document. AI asked me what I changed or rejected, and listed only what I confirmed.
 - Mon 28 Dec, final check: ran everything again from a fresh clone, searched for identifiers and
   probed the API, then fixed what I approved.
+- Mon 28 Dec, proposal: ran the commands again and made the one-page proposal PDF for the
+  submission form.
 
 ## What AI got wrong
 
+- Found while making the proposal: `check_privacy.py` crashes with an unclear error if `out\`
+  was built with a different key. Run `run.py` again with the current key first. Not fixed yet.
 - Found in the final check: two entries above were dated a day late, the row log order changed
   between runs, and the design page did not say that ages can be subtracted too. All fixed.
 - Found in the review: the README's first setup command failed on this Windows machine, a
