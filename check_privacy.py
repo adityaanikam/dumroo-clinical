@@ -120,6 +120,9 @@ def main():
     print(f"\nIdentifiers found in outputs: {total}")
 
     same, answers, moved = check_shift(args.data, args.out)
+    if not moved[0]:
+        raise SystemExit(f"Cannot compare dates: the patient IDs in {args.out} were made with a different "
+                         "DUMROO_KEY. Run run.py again with this key, then this check.")
     print(f"\nPatients with results: {moved[0]}, of which moved: {moved[1]} "
           f"(by {-moved[3]} to {-moved[2]} days earlier)")
     print(f"Ages and gaps between dates identical with and without shifting: {same}")

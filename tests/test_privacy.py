@@ -2,6 +2,7 @@
 import duckdb
 import pytest
 
+import check_privacy
 import run
 from check_privacy import check_shift, leaks_in, real_values, search_outputs
 from tests.make_data import make_rows, write
@@ -101,3 +102,11 @@ def test_an_error_message_never_shows_data(tmp_path, monkeypatch, capsys):
     assert stopped.value.__suppress_context__
     words, addresses = real_values(data)
     assert leaks_in(shown, words, addresses) == 0
+
+
+def test_check_privacy_explains_a_different_key(tmp_path, monkeypatch):
+    data, out = built(tmp_path)
+    monkeypatch.setenv("DUMROO_KEY", "another-made-up-key-of-32-characters-or-more")
+    monkeypatch.setattr("sys.argv", ["check_privacy.py", "--data", str(data), "--out", str(out)])
+    with pytest.raises(SystemExit, match="different DUMROO_KEY"):
+        check_privacy.main()

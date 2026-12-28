@@ -34,7 +34,8 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
 ## What AI got wrong
 
 - Found while making the proposal: `check_privacy.py` crashes with an unclear error if `out\`
-  was built with a different key. Run `run.py` again with the current key first. Not fixed yet.
+  was built with a different key. It now says why and what to do,
+  and a test covers it.
 - Found in the final check: two entries above were dated a day late, the row log order changed
   between runs, and the design page did not say that ages can be subtracted too. All fixed.
 - Found in the review: the README's first setup command failed on this Windows machine, a
