@@ -11,7 +11,7 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
   labelled g/L but hold g/dL values, and counting a same-day HbA1c changes the answer.
 - Sun 27 to Mon 28 Dec, build: wrote the pipeline, drug and unit rules, API, demo, tests,
   README and design page, and ran them.
-- Mon 28 Dec, ingestion: I told AI to build with the agreed rules. It added the protein fix, a
+- Sun 27 Dec, ingestion: I told AI to build with the agreed rules. It added the protein fix, a
   "read = kept + removed" check that counts rows separately from DuckDB, and ingestion tests.
 - Mon 28 Dec, privacy: moved the key to an environment variable, replaced all ID numbers,
   hid error details, wrote the column table, the leak search and the date shift check.
@@ -26,9 +26,13 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
   reviewed the project as a judge.
 - Mon 28 Dec, submission: rewrote the README in simple words, wrote the demo script and the
   one-page document. AI asked me what I changed or rejected, and listed only what I confirmed.
+- Mon 28 Dec, final check: ran everything again from a fresh clone, searched for identifiers and
+  probed the API, then fixed what I approved.
 
 ## What AI got wrong
 
+- Found in the final check: two entries above were dated a day late, the row log order changed
+  between runs, and the design page did not say that ages can be subtracted too. All fixed.
 - Found in the review: the README's first setup command failed on this Windows machine, a
   combination drug with an unlisted code lost an ingredient, and the one-page document was too
   long with an out of date AI log. All fixed.
@@ -43,7 +47,7 @@ The AI tool is Claude Code (Claude Sonnet 5.6).
   lab result with a drug always means a later day.
 - AI missed that 12,773 total protein results (2885-2) are labelled g/dL but hold g/L numbers,
   10 times too high. It had only checked tests that use more than one unit. Found in a second
-  exploration on 28 Dec. Fixed in the ingestion step.
+  exploration on 27 Dec. Fixed in the ingestion step.
 - AI's row numbers were off by one after an empty line in a file. Found by AI's own check while
   building ingestion, and fixed with a test. The real files have no empty lines.
 - The first full run of the privacy step failed: repeated SSNs and payer IDs were put in the

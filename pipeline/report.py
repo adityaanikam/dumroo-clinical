@@ -37,5 +37,5 @@ def write_report(db, out, counts):
     text = "\n".join(lines)
     (out / "report.md").write_text(text, encoding="utf-8")
     log_path = str(out / "row_log.csv").replace("'", "''")
-    db.execute(f"copy (select * from row_log order by file, line) to '{log_path}' (header true)")
+    db.execute(f"copy (select * from row_log order by file, line, action, reason) to '{log_path}' (header true)")
     return text

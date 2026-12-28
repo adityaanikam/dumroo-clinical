@@ -31,8 +31,8 @@ $env:DUMROO_KEY = [guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("
 
 The key lasts until you close the window. Use the same key again to get the same IDs.
 
-Download the data from the link in the problem statement and unzip it. A `data\` folder here
-is ignored by git.
+Download the data from the link in the problem statement and unzip it into a `data\` folder
+here, so the files are in `data\coherent-clinical-data-csv\`. Git ignores that folder.
 
 If `py` is not found, use `python`. On macOS or Linux, use `python3`, use `.venv/bin/` in place
 of `.venv\Scripts\`, and set the key with `export DUMROO_KEY=...` (32 characters or more).
@@ -54,6 +54,8 @@ It writes three files to `out\` (change it with `--out`):
 | `row_log.csv` | One line per affected row: file, row number, action, reason |
 
 ## Ask questions
+
+Do the run step first. The API and `demo.py` read its database in `out\`.
 
 The research question, answered two ways (SQL and pandas), step by step:
 

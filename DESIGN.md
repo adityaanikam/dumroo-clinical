@@ -19,7 +19,8 @@ Raw data is never written to disk.
 
 Say HbA1c `> 6.0` gives 40 and `> 6.1` gives 39. One person is between them. Asking both again
 with a drug added tells us if that person takes it. Our check removes whole filters, so it does
-**not** stop changed thresholds: on the real data `> 5.7` and `>= 5.7` differ by 2 patients.
+**not** stop changed thresholds or ages: on the real data `> 5.7` and `>= 5.7` differ by 2
+patients, and so do minimum ages 32 and 33.
 To stop it: require a login, log which patients each query matched, refuse a new query that
 differs from an old one by 1 to 9 patients, allow only fixed thresholds and age bands, and limit
 the number of queries. If exact counts are not needed, add noise.
